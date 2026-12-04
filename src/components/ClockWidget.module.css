@@ -15,9 +15,13 @@
 .navigation div span { display: block; font-size: 11px; color: rgba(255,255,255,.75); margin-top: 2px; }
 .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; }
 .weekday { text-align: center; font-size: 10px; color: var(--slate); padding-bottom: 5px; }
-.day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 34px; min-width: 0; border-radius: 8px; border: 1px solid transparent; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+.day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 38px; min-width: 0; border-radius: 8px; border: 1px solid transparent; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
 .calendar .day:disabled { cursor: default; opacity: 1; }
 .day small { height: 7px; font-size: 8px; line-height: 7px; margin-top: 2px; }
+.day .marks { display: flex; align-items: center; justify-content: center; gap: 2px; height: 10px; line-height: 10px; margin-top: 4px; }
+.marks img { display: block; object-fit: contain; }
+.marks img[data-cadena='ripley'] { border-radius: 2px; }
+.marks b { font-size: 8px; font-weight: 600; }
 .day[data-kind='viaje'] { background: #fff0e7; color: #a43708; font-weight: 600; }
 .day[data-kind='viaje']:hover { background: #ffdfcb; }
 .day[data-kind='retorno'] { background: #fef3c7; color: #854d0e; font-weight: 600; }
