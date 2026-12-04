@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatDoc } from '@/lib/documentos';
+import type { Viaje } from '@/types';
 import DrivePreviewModal from './DrivePreviewModal';
 import cardStyles from './DocumentCards.module.css';
 
@@ -26,7 +27,7 @@ interface ArchivoRowProps {
   driveId: string | null;
   viajeId: string;
   readOnly?: boolean;
-  onUploaded?: (tipo: TipoArchivo, driveId: string) => void;
+  onUploaded?: (tipo: TipoArchivo, driveId: string, cambios?: Partial<Viaje>) => void;
   onPreview: (driveId: string, label: string) => void;
 }
 
@@ -65,12 +66,12 @@ function ArchivoRow({
         const body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
         throw new Error(body.error ?? `HTTP ${res.status}`);
       }
-      const { driveId: newId } = await res.json();
+      const { driveId: newId, cambios } = await res.json() as { driveId: string; cambios?: Partial<Viaje> };
       setLocalDriveId(newId);
-      onUploaded?.(tipo, newId);
+      onUploaded?.(tipo, newId, cambios);
 
       setDone(true);
-      toast.success(`${label} subida correctamente`);
+      toast.success(cambios?.numero_factura ? `${label} subida · ${cambios.numero_factura} marcada como facturada` : `${label} subida correctamente`);
       setTimeout(() => setDone(false), 2500);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Error desconocido';
@@ -246,7 +247,7 @@ interface Props {
   numeroGuia?: string | null;
   numeroFactura?: string | null;
   montoDetraccion?: number | null;
-  onUploaded?: (tipo: TipoArchivo, driveId: string) => void;
+  onUploaded?: (tipo: TipoArchivo, driveId: string, cambios?: Partial<Viaje>) => void;
   onPreviewCustom?: (driveId: string, label: string) => void;
 }
 

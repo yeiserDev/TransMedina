@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { uploadFileToDrive } from '@/lib/drive';
 import { createAdminClient } from '@/lib/supabase/server';
+import { detectarNumeroFactura } from '@/lib/factura-pdf';
 
 export async function POST(req: NextRequest) {
   const session = await auth();
@@ -44,6 +45,12 @@ export async function POST(req: NextRequest) {
     if (tipo === 'detracciones') {
       updatePayload.detraccion = 'realizado';
     }
+    if (tipo === 'facturas') {
+      // Subir la factura la marca como emitida; el número se toma del propio PDF.
+      updatePayload.estado = 'facturado';
+      const numero = await detectarNumeroFactura(buffer, file.name, file.type);
+      if (numero) updatePayload.numero_factura = numero;
+    }
 
     const { error: dbError } = await supabase
       .from('viajes')
@@ -52,7 +59,7 @@ export async function POST(req: NextRequest) {
 
     if (dbError) return NextResponse.json({ error: dbError.message }, { status: 500 });
 
-    return NextResponse.json({ driveId });
+    return NextResponse.json({ driveId, cambios: updatePayload });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error('[drive upload]', msg);

@@ -657,9 +657,9 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                     numeroGuia={v.numero_guia}
                     numeroFactura={v.numero_factura}
                     montoDetraccion={montoDetraccion(v.descripcion)}
-                    onUploaded={(tipo, driveId) => {
+                    onUploaded={(tipo, driveId, cambios) => {
                       const field = tipo === 'guias' ? 'drive_id_guia' : tipo === 'facturas' ? 'drive_id_factura' : 'drive_id_detraccion';
-                      setAllViajes(prev => prev.map(vj => vj.id === v.id ? { ...vj, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}) } : vj));
+                      setAllViajes(prev => prev.map(vj => vj.id === v.id ? { ...vj, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}), ...cambios } : vj));
                       window.dispatchEvent(new CustomEvent('viajes-updated'));
                     }}
                     onPreviewCustom={(driveId, label) => setPreview({ driveId, label })}
@@ -1116,9 +1116,9 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                                 numeroGuia={v.numero_guia}
                                 numeroFactura={v.numero_factura}
                                 montoDetraccion={montoDetraccion(v.descripcion)}
-                                onUploaded={(tipo, driveId) => {
+                                onUploaded={(tipo, driveId, cambios) => {
                                   const field = tipo === 'guias' ? 'drive_id_guia' : tipo === 'facturas' ? 'drive_id_factura' : 'drive_id_detraccion';
-                                  setAllViajes(prev => prev.map(vj => vj.id === v.id ? { ...vj, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}) } : vj));
+                                  setAllViajes(prev => prev.map(vj => vj.id === v.id ? { ...vj, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}), ...cambios } : vj));
                                   window.dispatchEvent(new CustomEvent('viajes-updated'));
                                 }}
                                 onPreviewCustom={(driveId, label) => setPreview({ driveId, label })}
@@ -1158,9 +1158,9 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
         onDelete={() => { setMobileRecordId(null); setConfirmDelete({ id: mobileRecord.id, label: mobileRecord.descripcion || mobileRecord.mes }); }}
         onToggle={handleToggle}
         onPreview={(driveId, label) => setPreview({ driveId, label })}
-        onUploaded={(tipo, driveId) => {
+        onUploaded={(tipo, driveId, cambios) => {
           const field = tipo === 'guias' ? 'drive_id_guia' : tipo === 'facturas' ? 'drive_id_factura' : 'drive_id_detraccion';
-          setAllViajes(prev => prev.map(v => v.id === mobileRecord.id ? { ...v, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}) } : v));
+          setAllViajes(prev => prev.map(v => v.id === mobileRecord.id ? { ...v, [field]: driveId, ...(tipo === 'detracciones' ? { detraccion: 'realizado' } : {}), ...cambios } : v));
           window.dispatchEvent(new CustomEvent('viajes-updated'));
         }} />}
       {confirmDelete && (

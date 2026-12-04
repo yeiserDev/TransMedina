@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // pdfjs se usa en el servidor para leer el número de las facturas subidas.
+  serverExternalPackages: ['pdfjs-dist'],
   async headers() {
     return [{
       source: '/sw.js',

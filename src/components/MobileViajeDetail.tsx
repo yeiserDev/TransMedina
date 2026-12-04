@@ -38,7 +38,7 @@ export default function MobileViajeDetail({ viaje, readOnly, toggling, onClose, 
   onEdit: () => void; onDelete: () => void;
   onToggle: (id: string, value: EstadoDetraccion) => void;
   onPreview: (driveId: string, label: string) => void;
-  onUploaded: (tipo: 'guias' | 'facturas' | 'detracciones', driveId: string) => void;
+  onUploaded: (tipo: 'guias' | 'facturas' | 'detracciones', driveId: string, cambios?: Partial<Viaje>) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
