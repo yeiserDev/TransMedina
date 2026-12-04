@@ -26,6 +26,10 @@
 .status[data-complete='true'] input:checked + span { color: #17633A; }
 .statusOption input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .statusOption:hover > span { color: var(--ink); }
+.statusField:disabled .status, .status[data-disabled] { opacity: .45; }
+.statusField:disabled .statusOption { cursor: not-allowed; }
+.noInvoice { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.noInvoice input { width: 16px; height: 16px; accent-color: var(--ink); }
 .amount { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 16px; border: 1.5px solid rgb(20 20 19 / 14%); border-radius: var(--r-btn); background: var(--canvas); transition: border-color .15s ease; }
 .amount:focus-within { border-color: var(--ink); outline: 3px solid rgb(20 20 19 / 8%); }
 .amount > span { color: var(--slate); font-size: 14px; font-weight: 600; }

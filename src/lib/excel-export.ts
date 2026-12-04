@@ -4,6 +4,7 @@ import { formatDoc } from '@/lib/documentos';
 import { cadenaDe, coincideCadena, nombreCadena } from '@/lib/cadenas';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { ETIQUETA_ESTADO } from '@/lib/estado-factura';
 
 function esPucallpa(descripcion?: string | null): boolean {
   return descripcion?.toLowerCase().includes('pucallpa') ?? false;
@@ -133,7 +134,7 @@ export async function generarExcelViajes({
     partesFiltro.push(`Hasta: ${fmtDate(filtros.fecha_hasta)}`);
   }
   if (filtros.mes) partesFiltro.push(`Mes: ${filtros.mes}`);
-  if (filtros.estado) partesFiltro.push(`Factura: ${filtros.estado === 'facturado' ? 'Facturados' : 'Sin facturar'}`);
+  if (filtros.estado) partesFiltro.push(`Factura: ${filtros.estado === 'facturado' ? 'Facturados' : filtros.estado === 'no_requiere' ? 'No requieren' : 'Sin facturar'}`);
   if (filtros.detraccion) partesFiltro.push(`Detracción: ${filtros.detraccion === 'realizado' ? 'Realizadas' : 'Pendientes'}`);
 
   filterDescCell.value = partesFiltro.length > 0
@@ -287,7 +288,7 @@ export async function generarExcelViajes({
       tipo: isDeposito ? 'DEPÓSITO' : isSaldo ? 'SALDO ANTERIOR' : 'VIAJE',
       descripcion: v.descripcion || '—',
       numero_guia: isViaje ? formatDoc(v.numero_guia) || '—' : '—',
-      estado_factura: isViaje ? (v.estado === 'facturado' ? 'Facturado' : 'Pendiente') : '—',
+      estado_factura: isViaje ? (ETIQUETA_ESTADO[v.estado] ?? 'Pendiente') : '—',
       numero_factura: isViaje ? formatDoc(v.numero_factura) || '—' : '—',
       detraccion: isViaje
         ? (v.detraccion === 'realizado'
@@ -347,7 +348,7 @@ export async function generarExcelViajes({
     if (isViaje) {
       // Estado Factura
       const cEstado = row.getCell(7);
-      if (v.estado === 'facturado') {
+      if (v.estado === 'facturado' || v.estado === 'no_requiere') {
         cEstado.font = { name: 'Arial', size: 9, bold: true, color: { argb: C_GREEN_DARK } };
       } else {
         cEstado.font = { name: 'Arial', size: 9, bold: true, color: { argb: C_AMBER_DARK } };

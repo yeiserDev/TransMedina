@@ -1,4 +1,4 @@
-export type EstadoViaje = 'pendiente' | 'facturado';
+export type EstadoViaje = 'pendiente' | 'facturado' | 'no_requiere';
 export type EstadoDetraccion = 'pendiente' | 'realizado';
 export type TipoRegistro = 'viaje' | 'saldo_anterior' | 'deposito';
 export type Cadena = 'ripley' | 'oechsle';

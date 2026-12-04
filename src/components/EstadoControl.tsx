@@ -3,13 +3,14 @@
 import { Check, Clock3 } from 'lucide-react';
 import styles from './ViajeForm.module.css';
 
-export default function EstadoControl({ label, value, completado, onChange }: {
+export default function EstadoControl({ label, value, completado, onChange, disabled = false, children }: {
   label: string; value: string; completado: { value: string; label: string }; onChange: (value: string) => void;
+  disabled?: boolean; children?: React.ReactNode;
 }) {
   return (
-    <fieldset className={styles.statusField}>
+    <fieldset className={styles.statusField} disabled={disabled}>
       <legend className="eyebrow block mb-2">{label}</legend>
-      <div className={styles.status} data-complete={value === completado.value}>
+      <div className={styles.status} data-complete={value === completado.value} data-disabled={disabled || undefined}>
         <span className={styles.statusSlider} aria-hidden="true" />
         {[{ value: 'pendiente', label: 'Pendiente', Icon: Clock3 }, { ...completado, Icon: Check }].map(option => (
           <label key={option.value} className={styles.statusOption}>
@@ -19,6 +20,7 @@ export default function EstadoControl({ label, value, completado, onChange }: {
           </label>
         ))}
       </div>
+      {children}
     </fieldset>
   );
 }

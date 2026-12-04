@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS viajes (
   mes VARCHAR(20) NOT NULL,
   descripcion VARCHAR(255) NOT NULL DEFAULT 'Lima - Huancayo',
   numero_guia VARCHAR(50),
-  estado VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'facturado')),
+  estado VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'facturado', 'no_requiere')),
   numero_factura VARCHAR(50),
   detraccion VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (detraccion IN ('pendiente', 'realizado')),
   monto DECIMAL(10, 2) NOT NULL,

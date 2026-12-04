@@ -10,6 +10,7 @@ import CadenaLabel from './CadenaLabel';
 import { cadenaDe, coincideCadena } from '@/lib/cadenas';
 import CadenaSwitch from './CadenaSwitch';
 import { BadgeEstado, ToggleDetraccion } from './BadgeEstado';
+import { ETIQUETA_ESTADO } from '@/lib/estado-factura';
 import FiltroBarra from './FiltroBarra';
 import ExportExcelButton from './ExportExcelButton';
 import ViajeForm from './ViajeForm';
@@ -1018,8 +1019,8 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                               <div className="flex items-center gap-1.5 mt-0.5" style={{ fontSize: 10, color: 'var(--slate)', whiteSpace: 'nowrap', overflow: 'hidden' }}>
                                 <span>{fmtCorto(v.fecha_carga)} → {fmtCorto(v.fecha_traslado)}</span>
                                 <span style={{ color: 'var(--dust)' }}>·</span>
-                                <span style={{ color: v.estado === 'facturado' ? '#16A34A' : 'var(--signal)', fontWeight: 600 }}>
-                                  {v.estado === 'facturado' ? 'Facturado' : 'Pendiente'}
+                                <span style={{ color: v.estado === 'facturado' ? '#16A34A' : v.estado === 'no_requiere' ? 'var(--slate)' : 'var(--signal)', fontWeight: 600 }}>
+                                  {ETIQUETA_ESTADO[v.estado] ?? 'Pendiente'}
                                 </span>
                                 {v.detraccion === 'pendiente' && (
                                   <>

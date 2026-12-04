@@ -321,7 +321,9 @@ export default function EstadoCuentaBlocks({ viajes }: Props) {
                         <div className="min-w-0"><span className="text-xs block truncate" style={{ color: 'var(--ink)', fontWeight: 450 }}>{v.descripcion}</span><CadenaLabel cadena={cadenaDe(v)} /></div>
                         <span className="text-xs" style={{ color: 'var(--slate)', whiteSpace: 'nowrap' }}>{formatDoc(v.numero_guia) || '—'}</span>
                         <span>
-                          {v.estado === 'facturado'
+                          {v.estado === 'no_requiere'
+                            ? <span className="badge-pill" style={{ background: '#F1F0EE', color: '#57534E', fontSize: 9, padding: '2px 8px' }}>No requiere</span>
+                            : v.estado === 'facturado'
                             ? <span className="badge-pill" style={{ background: '#DCFCE7', color: '#14532D', fontSize: 9, padding: '2px 8px' }}>Facturado</span>
                             : <span className="badge-pill" style={{ background: '#FFF8F5', color: 'var(--signal)', fontSize: 9, padding: '2px 8px' }}>Pendiente</span>
                           }
@@ -352,7 +354,9 @@ export default function EstadoCuentaBlocks({ viajes }: Props) {
                           <div className="shrink-0 text-right">
                             <p className="text-sm" style={{ fontWeight: 600, color: 'var(--ink)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{fmtMoney(Number(v.monto))}</p>
                             <div className="flex items-center justify-end gap-1 mt-0.5">
-                              {v.estado === 'facturado'
+                              {v.estado === 'no_requiere'
+                                ? <span className="badge-pill" style={{ background: '#F1F0EE', color: '#57534E', fontSize: 9, padding: '2px 6px' }}>No req.</span>
+                                : v.estado === 'facturado'
                                 ? <span className="badge-pill" style={{ background: '#DCFCE7', color: '#14532D', fontSize: 9, padding: '2px 6px' }}>Fact.</span>
                                 : <span className="badge-pill" style={{ background: '#FFF8F5', color: 'var(--signal)', fontSize: 9, padding: '2px 6px' }}>Pend.</span>
                               }

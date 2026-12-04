@@ -216,6 +216,7 @@ export default function FiltroBarra({
           { value: '', label: 'Estado factura' },
           { value: 'pendiente', label: 'Sin facturar' },
           { value: 'facturado', label: 'Facturado' },
+          { value: 'no_requiere', label: 'No requiere' },
         ]}
       />
 

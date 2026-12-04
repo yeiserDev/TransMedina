@@ -1,25 +1,24 @@
 'use client';
 
 import { EstadoDetraccion, EstadoViaje } from '@/types';
-import { CheckCircle2, Clock, Loader2 } from 'lucide-react';
+import { CheckCircle2, Clock, Loader2, MinusCircle } from 'lucide-react';
+import { ETIQUETA_ESTADO } from '@/lib/estado-factura';
 
 export function badgeBaseFacturacion(descripcion: string): number {
   return descripcion?.toLowerCase().includes('pucallpa') ? 2000 : 1000;
 }
 
 export function BadgeEstado({ estado }: { estado: EstadoViaje }) {
-  const ok = estado === 'facturado';
+  const style = estado === 'facturado'
+    ? { background: '#E6F4EC', color: '#166534' }
+    : estado === 'no_requiere'
+      ? { background: '#F1F0EE', color: '#57534E' }
+      : { background: '#FEF9E6', color: '#92400E' };
+  const Icon = estado === 'facturado' ? CheckCircle2 : estado === 'no_requiere' ? MinusCircle : Clock;
   return (
-    <span
-      className="badge-pill"
-      style={
-        ok
-          ? { background: '#E6F4EC', color: '#166534' }
-          : { background: '#FEF9E6', color: '#92400E' }
-      }
-    >
-      {ok ? <CheckCircle2 size={11} /> : <Clock size={11} />}
-      {ok ? 'Facturado' : 'Pendiente'}
+    <span className="badge-pill" style={style} title={estado === 'no_requiere' ? 'Este viaje no requiere factura' : undefined}>
+      <Icon size={11} />
+      {ETIQUETA_ESTADO[estado] ?? 'Pendiente'}
     </span>
   );
 }

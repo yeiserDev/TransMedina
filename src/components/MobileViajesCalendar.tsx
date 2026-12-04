@@ -16,8 +16,8 @@ const money = (monto: number) => `S/ ${Number(monto).toLocaleString('es-PE', { m
 function pendientesViaje(viaje: Viaje): string[] {
   return [
     !viaje.drive_id_guia && 'guía adjunta',
-    !viaje.drive_id_factura && 'factura adjunta',
-    viaje.estado !== 'facturado' && 'facturación',
+    viaje.estado !== 'no_requiere' && !viaje.drive_id_factura && 'factura adjunta',
+    viaje.estado === 'pendiente' && 'facturación',
     viaje.detraccion !== 'realizado' && 'detracción',
   ].filter((value): value is string => Boolean(value));
 }

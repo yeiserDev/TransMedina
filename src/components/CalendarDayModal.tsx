@@ -78,7 +78,7 @@ export default function CalendarDayModal({ date, viajes, onClose }: { date: stri
                 {[
                   ['Fecha de carga', fecha(viaje.fecha_carga)],
                   ['Fecha de traslado', fecha(viaje.fecha_traslado)],
-                  ['Estado de factura', viaje.estado === 'facturado' ? 'Facturado' : 'Pendiente de facturar'],
+                  ['Estado de factura', viaje.estado === 'facturado' ? 'Facturado' : viaje.estado === 'no_requiere' ? 'No requiere factura' : 'Pendiente de facturar'],
                   ['Detracción', `${viaje.detraccion === 'realizado' ? 'Pagada' : 'Por pagar'} · ${money(montoDetraccion(viaje.descripcion))}`],
                   ['N.º de guía', formatDoc(viaje.numero_guia) || 'Sin registrar'],
                   ['N.º de factura', formatDoc(viaje.numero_factura) || 'Sin registrar'],

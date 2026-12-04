@@ -62,6 +62,7 @@ export default function ViajeForm({ viaje, initialTipo = 'viaje', initialCadena,
   const isSaldo    = form.tipo === 'saldo_anterior';
   const isDeposito = form.tipo === 'deposito';
   const isViaje    = form.tipo === 'viaje';
+  const noRequiereFactura = form.estado === 'no_requiere';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); setError('');
@@ -302,14 +303,23 @@ export default function ViajeForm({ viaje, initialTipo = 'viaje', initialCadena,
                 </div>
                 <div>
                   <label htmlFor={`${id}-factura`} className="eyebrow block mb-2">N° Factura</label>
-                  <input id={`${id}-factura`} type="text" value={form.numero_factura ?? ''} placeholder="E001-0000"
+                  <input id={`${id}-factura`} type="text" value={noRequiereFactura ? '' : form.numero_factura ?? ''}
+                    placeholder={noRequiereFactura ? 'No requiere' : 'E001-0000'} disabled={noRequiereFactura}
                     onChange={e => set('numero_factura', e.target.value)}
                     className="input-field" style={{ fontFamily: 'monospace' }} />
                 </div>
               </div>
 
               <div className={styles.columns}>
-                <EstadoControl label="Estado factura" value={form.estado} completado={{ value: 'facturado', label: 'Facturado' }} onChange={value => set('estado', value)} />
+                <div>
+                  <EstadoControl label="Estado factura" value={form.estado} completado={{ value: 'facturado', label: 'Facturado' }}
+                    onChange={value => set('estado', value)} disabled={noRequiereFactura} />
+                  <label className={styles.noInvoice}>
+                    <input type="checkbox" checked={noRequiereFactura} disabled={loading}
+                      onChange={e => setForm(p => ({ ...p, estado: e.target.checked ? 'no_requiere' : 'pendiente', ...(e.target.checked ? { numero_factura: '' } : {}) }))} />
+                    No requiere factura
+                  </label>
+                </div>
                 <EstadoControl label="Detracción" value={form.detraccion} completado={{ value: 'realizado', label: 'Realizado' }} onChange={value => set('detraccion', value)} />
               </div>
 
