@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { createAdminClient } from '@/lib/supabase/server';
 import { Viaje } from '@/types';
 import EstadoCuentaBlocks from '@/components/EstadoCuentaBlocks';
+import { detraccionPendiente } from '@/lib/estado-factura';
 
 interface ReporteClienteData {
   cliente_nombre: string;
@@ -69,7 +70,7 @@ export default async function ReporteClientePage({
   const depositoRows = viajes.filter(v => v.tipo === 'deposito');
   const totalViajes = viajeRows.length;
   const montoTotal = viajeRows.reduce((s, v) => s + Number(v.monto), 0);
-  const detPendientes = viajeRows.filter(v => v.detraccion === 'pendiente').length;
+  const detPendientes = viajeRows.filter(detraccionPendiente).length;
   const totalDepositos = depositoRows.reduce((s, v) => s + Number(v.monto), 0);
 
   let saldoActual = 0;

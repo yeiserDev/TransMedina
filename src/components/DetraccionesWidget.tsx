@@ -5,6 +5,7 @@ import DetraccionesModal from './DetraccionesModal';
 import { ArrowUpRight } from 'lucide-react';
 import { calcularResumenDetracciones } from '@/lib/detracciones';
 import type { Viaje } from '@/types';
+import { detraccionPendiente } from '@/lib/estado-factura';
 
 const soles = new Intl.NumberFormat('es-PE', {
   minimumFractionDigits: 2,
@@ -47,7 +48,7 @@ export default function DetraccionesWidget({ initialViajes, canManage = false }:
   const monto = `S/ ${soles.format(resumen.pendientesMonto)}`;
   const porMes = new Map<string, { etiqueta: string; cantidad: number }>();
   for (const viaje of viajes) {
-    if (viaje.tipo !== 'viaje' || viaje.detraccion !== 'pendiente') continue;
+    if (!detraccionPendiente(viaje)) continue;
     const fecha = viaje.fecha_traslado?.slice(0, 7);
     const mesValido = /^\d{4}-(0[1-9]|1[0-2])$/.test(fecha ?? '') && !fecha.startsWith('1900');
     const clave = mesValido ? fecha : 'sin-fecha';

@@ -2,6 +2,7 @@ import { Viaje, FiltroCadena } from '@/types';
 import { coincideCadena } from './cadenas';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { aplicaDetraccion, detraccionPendiente } from '@/lib/estado-factura';
 
 export function esPucallpa(descripcion?: string | null): boolean {
   return descripcion?.toLowerCase().includes('pucallpa') ?? false;
@@ -33,7 +34,7 @@ export function calcularResumenDetracciones(
   filtroCadena?: FiltroCadena
 ): ResumenDetracciones {
   const soloViajes = viajes.filter(
-    v => v.tipo === 'viaje' && coincideCadena(v, filtroCadena)
+    v => aplicaDetraccion(v) && coincideCadena(v, filtroCadena)
   );
 
   let pendientesMonto = 0;
@@ -91,7 +92,7 @@ export function formatearDetraccionTexto(v: Viaje): string {
 }
 
 export function formatearListaDetraccionesTexto(viajes: Viaje[]): string {
-  const pendientes = viajes.filter(v => v.tipo === 'viaje' && v.detraccion === 'pendiente');
+  const pendientes = viajes.filter(detraccionPendiente);
   if (pendientes.length === 0) return 'No hay detracciones pendientes.';
 
   const total = pendientes.reduce((acc, v) => acc + montoDetraccion(v.descripcion), 0);

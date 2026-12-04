@@ -79,7 +79,7 @@ export default function CalendarDayModal({ date, viajes, onClose }: { date: stri
                   ['Fecha de carga', fecha(viaje.fecha_carga)],
                   ['Fecha de traslado', fecha(viaje.fecha_traslado)],
                   ['Estado de factura', viaje.estado === 'facturado' ? 'Facturado' : viaje.estado === 'no_requiere' ? 'No requiere factura' : 'Pendiente de facturar'],
-                  ['Detracción', `${viaje.detraccion === 'realizado' ? 'Pagada' : 'Por pagar'} · ${money(montoDetraccion(viaje.descripcion))}`],
+                  ['Detracción', viaje.estado === 'no_requiere' ? 'No aplica' : `${viaje.detraccion === 'realizado' ? 'Pagada' : 'Por pagar'} · ${money(montoDetraccion(viaje.descripcion))}`],
                   ['N.º de guía', formatDoc(viaje.numero_guia) || 'Sin registrar'],
                   ['N.º de factura', formatDoc(viaje.numero_factura) || 'Sin registrar'],
                 ].map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs" style={{ color: 'var(--slate)' }}>{label}</dt><dd className="mt-1 font-medium break-words">{value}</dd></div>)}

@@ -9,6 +9,7 @@ import { montoDetraccion } from '@/lib/detracciones';
 import DrivePreviewModal from './DrivePreviewModal';
 import DetraccionesFilter from './DetraccionesFilter';
 import styles from './DetraccionesModal.module.css';
+import { aplicaDetraccion } from '@/lib/estado-factura';
 
 const mesDe = (v: Viaje) => v.fecha_traslado?.slice(0, 7) || 'sin-fecha';
 const mesLabel = (mes: string) => /^\d{4}-\d{2}$/.test(mes) ? new Date(`${mes}-01T12:00:00`).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' }) : 'Sin fecha';
@@ -29,7 +30,7 @@ export default function DetraccionesModal({ viajes, canManage, onClose }: { viaj
     element?.showModal(); document.body.style.overflow = 'hidden';
     return () => { element?.close(); document.body.style.overflow = overflow; previous?.focus(); };
   }, []);
-  const all = viajes.filter(v => v.tipo === 'viaje').map(v => uploaded[v.id] ? { ...v, drive_id_detraccion: uploaded[v.id], detraccion: 'realizado' as const } : v);
+  const all = viajes.filter(aplicaDetraccion).map(v => uploaded[v.id] ? { ...v, drive_id_detraccion: uploaded[v.id], detraccion: 'realizado' as const } : v);
   const months = [...new Set(all.map(mesDe))].sort().reverse();
   const visible = all.filter(v => (month === 'todos' || mesDe(v) === month) && (filter === 'todos' || (filter === 'pendientes' && v.detraccion === 'pendiente') || (filter === 'sin-archivo' && !v.drive_id_detraccion) || (filter === 'pagadas' && v.detraccion === 'realizado')));
   const groups = months.map(m => ({ month: m, rows: visible.filter(v => mesDe(v) === m).sort((a, b) => b.fecha_traslado.localeCompare(a.fecha_traslado)) })).filter(g => g.rows.length);

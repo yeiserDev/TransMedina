@@ -119,7 +119,7 @@ function calcularResumen(viajes: Record<string, unknown>[]) {
     porMes[mes].total++;
     porMes[mes].monto += Number(v.monto);
     if (v.estado === 'facturado') porMes[mes].facturados++;
-    if (v.detraccion === 'pendiente') porMes[mes].det_pendientes++;
+    if (v.detraccion === 'pendiente' && v.estado !== 'no_requiere') porMes[mes].det_pendientes++;
   }
 
   return Object.values(porMes);

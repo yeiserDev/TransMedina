@@ -5,6 +5,7 @@ import { cadenaDe, coincideCadena, nombreCadena } from '@/lib/cadenas';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { ETIQUETA_ESTADO } from '@/lib/estado-factura';
+import { aplicaDetraccion, detraccionPendiente } from '@/lib/estado-factura';
 
 function esPucallpa(descripcion?: string | null): boolean {
   return descripcion?.toLowerCase().includes('pucallpa') ?? false;
@@ -153,7 +154,7 @@ export async function generarExcelViajes({
   const totalSaldoAnt = saldoRows.reduce((s, v) => s + Number(v.monto || 0), 0);
   const balancePorCobrar = totalSaldoAnt + totalFletes - totalDepositos;
 
-  const detPendientesList = viajeRows.filter(v => v.detraccion === 'pendiente');
+  const detPendientesList = viajeRows.filter(detraccionPendiente);
   const importeDetPendiente = detPendientesList.reduce((s, v) => s + montoDetraccion(v.descripcion), 0);
 
   const factPendientes = viajeRows.filter(v => v.estado === 'pendiente').length;
@@ -291,7 +292,7 @@ export async function generarExcelViajes({
       estado_factura: isViaje ? (ETIQUETA_ESTADO[v.estado] ?? 'Pendiente') : '—',
       numero_factura: isViaje ? formatDoc(v.numero_factura) || '—' : '—',
       detraccion: isViaje
-        ? (v.detraccion === 'realizado'
+        ? !aplicaDetraccion(v) ? 'No aplica' : (v.detraccion === 'realizado'
             ? `Realizado · S/${montoDetraccion(v.descripcion)}`
             : `Pendiente · S/${montoDetraccion(v.descripcion)}`)
         : '—',
@@ -356,7 +357,7 @@ export async function generarExcelViajes({
 
       // Detracción
       const cDet = row.getCell(9);
-      if (v.detraccion === 'pendiente') {
+      if (detraccionPendiente(v)) {
         cDet.font = { name: 'Arial', size: 9, bold: true, color: { argb: C_SIGNAL } };
         cDet.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C_SIGNAL_BG } };
       } else {

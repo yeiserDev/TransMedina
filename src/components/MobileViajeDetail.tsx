@@ -70,7 +70,7 @@ export default function MobileViajeDetail({ viaje, readOnly, toggling, onClose, 
       </dl>
       {isViaje && <>
         <div className={styles.statuses}><div><p>Factura</p><BadgeEstado estado={viaje.estado} /></div><div><p>Detracción</p>
-          <ToggleDetraccion readOnly={readOnly} detraccion={viaje.detraccion} descripcion={viaje.descripcion} viajeId={viaje.id} onToggle={onToggle} loading={toggling} />
+          <ToggleDetraccion readOnly={readOnly} estado={viaje.estado} detraccion={viaje.detraccion} descripcion={viaje.descripcion} viajeId={viaje.id} onToggle={onToggle} loading={toggling} />
           <small className={styles.statusHint}>{readOnly ? 'Estado registrado manualmente' : 'Toca para cambiar el estado'}</small>
         </div></div>
         <section className={styles.documents} aria-label="Documentos del viaje">

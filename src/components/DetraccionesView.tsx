@@ -30,6 +30,7 @@ import CadenaLabel from './CadenaLabel';
 import { ToggleDetraccion, BadgeEstado } from './BadgeEstado';
 import DrivePreviewModal from './DrivePreviewModal';
 import styles from './DetraccionesView.module.css';
+import { aplicaDetraccion } from '@/lib/estado-factura';
 
 const fmtMoney = (n: number) =>
   `S/ ${(Number.isFinite(n) ? n : 0).toLocaleString('es-PE', {
@@ -83,7 +84,7 @@ export default function DetraccionesView({
 
   // Solo consideramos registros de tipo 'viaje' para detracciones
   const soloViajes = useMemo(
-    () => transactions.filter(v => v.tipo === 'viaje'),
+    () => transactions.filter(aplicaDetraccion),
     [transactions]
   );
 

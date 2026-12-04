@@ -8,6 +8,7 @@ import CadenaLabel from './CadenaLabel';
 import { cadenaDe, nombreCadena } from '@/lib/cadenas';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { aplicaDetraccion, detraccionPendiente } from '@/lib/estado-factura';
 
 /* F. carga · F. traslado · Descripción · N° Guía · Estado · N° Factura · Detr. · Monto.
    Guía y factura llevan ancho fijo suficiente para "EG03-000240" completo:
@@ -330,7 +331,9 @@ export default function EstadoCuentaBlocks({ viajes }: Props) {
                         </span>
                         <span className="text-xs" style={{ color: 'var(--slate)', whiteSpace: 'nowrap' }}>{formatDoc(v.numero_factura) || '—'}</span>
                         <span>
-                          {v.detraccion === 'realizado'
+                          {!aplicaDetraccion(v)
+                            ? <span style={{ fontSize: 11, color: 'var(--slate)' }} title="No aplica">—</span>
+                            : v.detraccion === 'realizado'
                             ? <span style={{ fontSize: 11, color: '#16A34A' }}>✓</span>
                             : <span style={{ fontSize: 11, color: 'var(--signal)' }}>⏳</span>
                           }
@@ -360,7 +363,7 @@ export default function EstadoCuentaBlocks({ viajes }: Props) {
                                 ? <span className="badge-pill" style={{ background: '#DCFCE7', color: '#14532D', fontSize: 9, padding: '2px 6px' }}>Fact.</span>
                                 : <span className="badge-pill" style={{ background: '#FFF8F5', color: 'var(--signal)', fontSize: 9, padding: '2px 6px' }}>Pend.</span>
                               }
-                              {v.detraccion === 'pendiente' && (
+                              {detraccionPendiente(v) && (
                                 <span style={{ fontSize: 10, color: 'var(--signal)' }}>⏳det</span>
                               )}
                             </div>

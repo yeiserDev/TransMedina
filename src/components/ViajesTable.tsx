@@ -25,6 +25,7 @@ import { CalendarDays, List, SlidersHorizontal } from 'lucide-react';
 import { format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { aplicaDetraccion, detraccionPendiente } from '@/lib/estado-factura';
 
 function SkeletonRow() {
   return (
@@ -123,7 +124,7 @@ function formatFactura(v: Viaje): string {
 function rowStatusStyle(v: Viaje): { background: string; borderLeft: string } {
   if (v.tipo !== 'viaje') return { background: '', borderLeft: '' };
   const factPend = v.estado === 'pendiente';
-  const detPend = v.detraccion === 'pendiente';
+  const detPend = detraccionPendiente(v);
   if (factPend && detPend) return { background: '#FFF5F0', borderLeft: '3px solid var(--signal)' };
   if (factPend) return { background: '#FFFBEB', borderLeft: '3px solid #F59E0B' };
   if (detPend) return { background: '#FFF8F5', borderLeft: '3px solid rgba(243,115,56,.5)' };
@@ -206,7 +207,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
       if (!coincideCadena(v, filtros.cadena)) return false;
       if (filtros.mes && v.mes !== filtros.mes) return false;
       if (filtros.estado && v.estado !== filtros.estado) return false;
-      if (filtros.detraccion && v.detraccion !== filtros.detraccion) return false;
+      if (filtros.detraccion && (!aplicaDetraccion(v) || v.detraccion !== filtros.detraccion)) return false;
       const fTraslado = v.fecha_traslado && !v.fecha_traslado.startsWith('1900') ? v.fecha_traslado : null;
       const fCarga = v.fecha_carga && !v.fecha_carga.startsWith('1900') ? v.fecha_carga : null;
       const fRef = fTraslado ?? fCarga;
@@ -347,7 +348,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
   }, [viajes, hasFilters]);
 
   const detPendientesCount = useMemo(() => {
-    return allViajes.filter(v => v.tipo === 'viaje' && v.detraccion === 'pendiente').length;
+    return allViajes.filter(detraccionPendiente).length;
   }, [allViajes]);
 
   const openFacturas = async () => {
@@ -573,6 +574,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
             <td className="px-3 py-2.5" style={{ borderLeft: divisor(6) }}>
               <div className="flex items-center gap-1.5 min-w-0">
                 <ToggleDetraccion
+                  estado={v.estado}
                   detraccion={v.detraccion}
                   viajeId={v.id}
                   descripcion={v.descripcion}
@@ -854,7 +856,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                     const isOpen = openYears.has(year);
                     const realViajes = yearViajes.filter(v => v.tipo === 'viaje');
                     const pendFact = realViajes.filter(v => v.estado === 'pendiente').length;
-                    const pendDet = realViajes.filter(v => v.detraccion === 'pendiente').length;
+                    const pendDet = realViajes.filter(detraccionPendiente).length;
 
                     return (
                       // Igual que arriba: la key pertenece al Fragment, que es
@@ -927,7 +929,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
             const isOpen = hasFilters || openYears.has(year);
             const realViajes = yearViajes.filter(v => v.tipo === 'viaje');
             const pendFact = realViajes.filter(v => v.estado === 'pendiente').length;
-            const pendDet = realViajes.filter(v => v.detraccion === 'pendiente').length;
+            const pendDet = realViajes.filter(detraccionPendiente).length;
 
             return (
               <div key={`mobile-year-${year}`}>
@@ -1022,7 +1024,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                                 <span style={{ color: v.estado === 'facturado' ? '#16A34A' : v.estado === 'no_requiere' ? 'var(--slate)' : 'var(--signal)', fontWeight: 600 }}>
                                   {ETIQUETA_ESTADO[v.estado] ?? 'Pendiente'}
                                 </span>
-                                {v.detraccion === 'pendiente' && (
+                                {detraccionPendiente(v) && (
                                   <>
                                     <span style={{ color: 'var(--dust)' }}>·</span>
                                     <span style={{ color: 'var(--signal)' }}>det.</span>
@@ -1059,7 +1061,7 @@ export default function ViajesTable({ readOnly = false, initialViajes, secretTok
                           {/* Estado + Detracción prominent row */}
                           <div className="flex flex-wrap gap-2">
                             <BadgeEstado estado={v.estado} />
-                            <ToggleDetraccion detraccion={v.detraccion} viajeId={v.id} onToggle={handleToggle} loading={toggling === v.id} />
+                            <ToggleDetraccion estado={v.estado} detraccion={v.detraccion} viajeId={v.id} onToggle={handleToggle} loading={toggling === v.id} />
                           </div>
                           {/* Solo en modo lectura: si se puede editar, las tarjetas de
                               ArchivosDrive ya muestran el número y el botón de ver */}

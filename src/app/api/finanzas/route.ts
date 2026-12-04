@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/server';
+import { aplicaDetraccion, detraccionPendiente } from '@/lib/estado-factura';
 
 function esPucallpa(descripcion: string): boolean {
   return descripcion?.toLowerCase().includes('pucallpa') ?? false;
@@ -30,7 +31,7 @@ export async function GET() {
 
   // Pendientes: cualquier viaje con detraccion pendiente (facturado o no)
   const pendientes = rows.filter(
-    v => v.tipo === 'viaje' && v.detraccion === 'pendiente'
+    v => detraccionPendiente(v)
   );
   const pendientesHyo = pendientes.filter(v => !esPucallpa(v.descripcion ?? ''));
   const pendientesPuc = pendientes.filter(v =>  esPucallpa(v.descripcion ?? ''));
@@ -38,7 +39,7 @@ export async function GET() {
 
   // Pagadas: cualquier viaje con detraccion realizado
   const pagadas = rows.filter(
-    v => v.tipo === 'viaje' && v.detraccion === 'realizado'
+    v => aplicaDetraccion(v) && v.detraccion === 'realizado'
   );
   const pagadasHyo = pagadas.filter(v => !esPucallpa(v.descripcion ?? ''));
   const pagadasPuc = pagadas.filter(v =>  esPucallpa(v.descripcion ?? ''));

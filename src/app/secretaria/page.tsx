@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/server';
 import { Viaje } from '@/types';
 import ViajesTable from '@/components/ViajesTable';
 import EstadoCuentaBlocks from '@/components/EstadoCuentaBlocks';
+import { detraccionPendiente } from '@/lib/estado-factura';
 
 async function getSecretariaData(token: string): Promise<Viaje[] | null> {
   const supabase = await createAdminClient();
@@ -43,7 +44,7 @@ export default async function SecretariaPage({
   const viajeRows = viajes.filter(v => v.tipo === 'viaje');
   const totalViajes = viajeRows.length;
   const montoTotal = viajeRows.reduce((s, v) => s + Number(v.monto), 0);
-  const detPendientes = viajeRows.filter(v => v.detraccion === 'pendiente').length;
+  const detPendientes = viajeRows.filter(detraccionPendiente).length;
   const totalDepositos = viajes.filter(v => v.tipo === 'deposito').reduce((s, v) => s + Number(v.monto), 0);
   let saldo = 0;
   for (const v of [...viajes].reverse()) {

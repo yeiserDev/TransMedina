@@ -30,7 +30,15 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   if (error?.code === 'PGRST204' && error.message.includes('cadena')) {
     return NextResponse.json({ error: 'Falta aplicar la migración de cadenas en Supabase antes de guardar.' }, { status: 503 });
   }
-  if (error?.code === '23514') return NextResponse.json({ error: 'El viaje debe tener una cadena de carga válida.' }, { status: 400 });
+  if (error?.code === '23514') {
+    const regla = `${error.message} ${error.details ?? ''}`;
+    const mensaje = regla.includes('estado')
+      ? 'Falta aplicar en Supabase la migración 20261204_estado_no_requiere.sql para usar "No requiere factura".'
+      : regla.includes('cadena')
+        ? 'El viaje debe tener una cadena de carga válida.'
+        : `Dato no válido: ${error.message}`;
+    return NextResponse.json({ error: mensaje }, { status: 400 });
+  }
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json(data);
 }

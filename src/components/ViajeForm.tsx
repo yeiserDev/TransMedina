@@ -320,7 +320,10 @@ export default function ViajeForm({ viaje, initialTipo = 'viaje', initialCadena,
                     No requiere factura
                   </label>
                 </div>
-                <EstadoControl label="Detracción" value={form.detraccion} completado={{ value: 'realizado', label: 'Realizado' }} onChange={value => set('detraccion', value)} />
+                <EstadoControl label="Detracción" value={form.detraccion} completado={{ value: 'realizado', label: 'Realizado' }}
+                  onChange={value => set('detraccion', value)} disabled={noRequiereFactura}>
+                  {noRequiereFactura && <p className={styles.amountHint}>Sin factura no hay detracción.</p>}
+                </EstadoControl>
               </div>
 
               <div>

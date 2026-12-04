@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 
   if (filtros.mes) query = query.eq('mes', filtros.mes);
   if (filtros.estado) query = query.eq('estado', filtros.estado);
-  if (filtros.detraccion) query = query.eq('detraccion', filtros.detraccion);
+  if (filtros.detraccion) query = query.eq('detraccion', filtros.detraccion).neq('estado', 'no_requiere');
   if (filtros.fecha_desde) query = query.gte('fecha_traslado', filtros.fecha_desde);
   if (filtros.fecha_hasta) query = query.lte('fecha_traslado', filtros.fecha_hasta);
 

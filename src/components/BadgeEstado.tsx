@@ -24,6 +24,7 @@ export function BadgeEstado({ estado }: { estado: EstadoViaje }) {
 }
 
 export function ToggleDetraccion({
+  estado,
   detraccion,
   viajeId,
   descripcion,
@@ -31,6 +32,7 @@ export function ToggleDetraccion({
   loading,
   readOnly = false,
 }: {
+  estado?: EstadoViaje;
   detraccion: EstadoDetraccion;
   viajeId: string;
   descripcion?: string;
@@ -38,6 +40,13 @@ export function ToggleDetraccion({
   loading?: boolean;
   readOnly?: boolean;
 }) {
+  if (estado === 'no_requiere') {
+    return (
+      <span className="badge-pill" style={{ background: '#F1F0EE', color: '#57534E' }} title="Sin factura no hay detracción">
+        <MinusCircle size={11} />No aplica
+      </span>
+    );
+  }
   const next: EstadoDetraccion = detraccion === 'pendiente' ? 'realizado' : 'pendiente';
   const ok = detraccion === 'realizado';
   const base = badgeBaseFacturacion(descripcion ?? '');

@@ -8,6 +8,7 @@ import CadenaSwitch from './CadenaSwitch';
 import CuentaFart from './CuentaFart';
 import { toast } from 'sonner';
 import EstadoCuentaBlocks from './EstadoCuentaBlocks';
+import { detraccionPendiente } from '@/lib/estado-factura';
 
 const fmtMoney = (n: number) =>
   `S/ ${(Number.isFinite(n) ? n : 0).toLocaleString('es-PE', { minimumFractionDigits: 2 })}`;
@@ -43,7 +44,7 @@ export default function ReportesView({ initialViajes }: { initialViajes?: Viaje[
     }
     const viajes = visibles.filter(v => v.tipo === 'viaje');
     return {
-      detPendientes: viajes.filter(v => v.detraccion === 'pendiente').length,
+      detPendientes: viajes.filter(detraccionPendiente).length,
       saldoActual: running,
     };
   }, [visibles]);

@@ -10,6 +10,7 @@ import { agruparCalendario, fechaRegistro } from '@/lib/calendario-viajes';
 import { cadenaDe, nombreCadena } from '@/lib/cadenas';
 import CadenaLabel from './CadenaLabel';
 import styles from './MobileViajesCalendar.module.css';
+import { detraccionPendiente } from '@/lib/estado-factura';
 
 const money = (monto: number) => `S/ ${Number(monto).toLocaleString('es-PE', { minimumFractionDigits: 2 })}`;
 
@@ -18,7 +19,7 @@ function pendientesViaje(viaje: Viaje): string[] {
     !viaje.drive_id_guia && 'guía adjunta',
     viaje.estado !== 'no_requiere' && !viaje.drive_id_factura && 'factura adjunta',
     viaje.estado === 'pendiente' && 'facturación',
-    viaje.detraccion !== 'realizado' && 'detracción',
+    detraccionPendiente(viaje) && 'detracción',
   ].filter((value): value is string => Boolean(value));
 }
 
